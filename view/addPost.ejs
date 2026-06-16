@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIY PLATFORM</title>
+</head>
+<body>
+    <h1>DIY PLATFORM</h1>
+    <h1>ADD NEW POST</h1>
+    <% if(errorMessage && errorMessage.length >0 ) {%>
+         <% errorMessage.forEach(error => { %>
+           <p style="color:red;"><%= error  %></p>
+         <% }) %>
+       
+    <% } %>
+
+    <form action="/posts/add" method="POST">
+        <div>
+            <label for="Title"></label>
+            <input type="text" name = "title">
+        </div>
+
+        <br>
+
+        <div>
+            <label > Created Date</label>
+            <input type="date" name= "createdDate">
+        </div>
+        <br>
+        <div>
+            <label >Authors</label>
+
+            <select name="AuthorId" >
+                <option value="" selected disabled>
+                    Choose authors
+                </option>
+                <% authors.forEach(author =>{%>
+                    <option value="<%= author.id %>">
+                        <%= author.fullName %>
+                    </option>
+                <%}) %>
+            </select>
+        </div>
+        <br>
+        <div>
+            <label >Difficulty</label>
+            <select name="difficulty">
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+            </select>
+        </div>
+        <br>
+        <div>
+            <label >Image URL</label>
+            <input type="text" name ="imageUrl">
+        </div>
+
+        <br>
+        <div>
+            <label >Estimated Time</label>
+            <input type="number" name="estimatedTime">Minutes
+        </div>
+        <br>
+        <div>
+            <label >Description</label>
+            <textarea name="description"></textarea>
+        </div>
+        <br>
+        <button type="submit">Add Post</button>
+    </form>
+</body>
+</html>

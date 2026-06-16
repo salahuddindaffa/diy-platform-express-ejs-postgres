@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DIY Platform</title>
+</head>
+<body>
+
+    <h1>DIY Platform</h1>
+
+    <a href="/authors/detail">
+        <button>Show Detail</button>
+    </a>
+
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Author</th>
+        </tr>
+
+        <% authors.forEach(author => { %>
+
+            <tr>
+                <td><%= author.id %></td>
+                <td><%= author.formatName %></td>
+            </tr>
+
+        <% }) %>
+
+    </table>
+
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authors Detail</title>
+</head>
+<body>
+    <h1> DIY PLATFORM</h1>
+    <a href="/authors"> <button>Back to authors</button></a>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Author</th>
+            <th>Total Post</th>
+            <th>Total Vote</th>
+            <th>Average Estimated Time</th>
+        </tr>
+        <% authors.forEach(author => { %>
+
+            <tr>
+                <td><%= author.id %></td>
+                <td><%= author.formatName %></td>
+                <td><% if(author.totalPost == null || author.totalPost == 0){%>
+                    <span style="color: red">0</span>
+               <% } else{%>
+                    <%= author.totalPost %>
+               <%}  %>
+                </td>
+                <td><% if(author.totalVote == null ){%>
+                     <span style="color: red;">0</span>
+                <%}else{%>
+                    <%= author.totalVote %>
+              <%  } %>
+                </td>
+                <td>    
+        
+                            <% if(author.averageTime == null){ %>
+                                <span style="color:red">0</span>
+                            <% } else if(author.averageTime % 1 === 0){ %>
+                                <%= author.averageTime %>
+                            <% } else { %>
+                                <%= Math.round(author.averageTime * 10)/10 %>
+                            <% } %>
+                     
+                </td>
+                    
+             
+            </tr>
+         
+        <% }) %>
+    </table>
+
+
+
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIY PLATFORM</title>
+</head>
+<body>
+    <h1>
+       DIY PLATFORM
+    </h1>
+    <a href="/posts/add">
+        <button> add post</button>
+    </a>
+    <form action="/posts" method="GET">
+        <input type="text " name="search" placeholder="Search by title">
+        <button type="submit">
+            Search
+        </button>
+    </form>
+    <br>
+    <table border="1">
+        <tr>
+            <th>Title</th>
+            <th>Difficulty</th>
+            <th>Total Vote</th>
+            <th>Action</th>
+        </tr>
+        <% posts.forEach(post => { %>
+         
+            <tr>
+                <td><%= post.title %></td>
+                <td><%= post.difficulty %></td>
+                <td><%= post.totalVote %></td>
+                <td>
+                    <a href="/posts/<%= post.id%>">
+                        <button style="color: blue;">Read More</button>
+                    </a>
+                    <a href="/posts/<%= post.id%>/edit">
+                         <button style="color: orange;">Edit </button>
+                    </a>
+                    <a href="/posts/<%= post.id%>/delete">
+                         <button style="color: red;">Delet</button>
+                    </a>
+                    
+                
+                   
+                </td>
+            </tr>
+
+        <% }) %>
+    </table>
+    
+</body>
+</html>

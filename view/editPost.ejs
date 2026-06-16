@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIY PLATFORM</title>
+</head>
+<body>
+    <h1>DIY PLATFORM</h1>
+    <h1>Edit Post #1</h1>
+    <% if(errorMessage && errorMessage.length > 0){ %>
+    <% errorMessage.forEach(error => { %>
+        <p style="color:red;"><%= error %></p>
+    <% }) %>
+    <% } %>
+    <form action="/posts/<%= post.id%>/edit" method ="POST">
+        <div>
+            <label for="Title" ></label>
+
+            <input type="text" name="title" value="<%= post.title %>">
+           
+        </div>
+        <br>
+        <div>
+         <label>Created Date</label>
+
+            <input
+                type="date"
+                name="createdDate"
+                value="<%= post.createdDate ? post.createdDate.toISOString().split('T')[0] : '' %>">
+        </div>
+
+        <br>
+        <br>
+        <div>
+            <label for="Author">Author</label>
+            <select name="AuthorId" >
+                <% authors.forEach(author => { %>
+                 <option value="<%= author.id %>"
+                    <% author.id == post.AuthorId ? 'selected':''%>>
+                    <%= author.fullName %>
+                 </option>
+                <% }) %>
+            </select>
+        </div>
+        <br>
+        <div>
+            <label >Dificulty</label>
+            <select name="difficulty" >
+                <option value="Easy"  <%= post.difficulty === 'Easy'? 'selected':'' %>>
+                    
+                    Easy
+                </option>
+                <option value="Medium" <% post.difficulty == 'Medium'? 'selected':'' %>>
+                    
+                    Medium
+                </option>
+                <option value="Hard"  <% post.difficulty == 'Hard'? 'selected': ''%>>
+                   
+                    Hard
+                </option>
+            </select>
+        </div>
+        <br>
+        <div>
+            <label for="">Estimated Time</label>
+            <input type="number" name="estimatedTime" value="<%= post.estimatedTime %>">
+            Minutes
+        </div>
+        <br>
+        <div>
+         <label>Image URL</label>
+
+            <input
+                type="text"
+                name="imageUrl"
+                value="<%= post.imageUrl %>">
+        </div>
+
+        <br>
+        <br>
+        <div>
+            <label >Description</label>
+            <textarea name="description" ><%= post.description %></textarea>
+        </div>
+        <br>
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>
