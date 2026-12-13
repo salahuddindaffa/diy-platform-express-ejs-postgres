@@ -1,16 +1,28 @@
-[![Open in Visual Studio Code](https://classroom.github.com/assets/open-in-vscode-2e0aaae1b6195c2367325f4f02e2d04e9abb55f0b24a779b69b11b9e10269abc.svg)](https://classroom.github.com/online_ide?assignment_repo_id=24118972&assignment_repo_type=AssignmentRepo)
-# DIY Platform
+# DIY Platform (Express + EJS + PostgreSQL)
 
-Competencies and Tools :
-- OOP
-- MVC Callback
-- Schema
-- SQL
-- Node Postgres
+Web app CRUD platform DIY (authors & posts) dengan server-side rendering menggunakan EJS dan database PostgreSQL.
+
+## Tech Stack
+- Node.js
 - Express
 - EJS
+- PostgreSQL (pg)
 
-Biasakan commit setiap release dan push pada jam 12 siang, jam 6 sore dan sebelum tidur.
+## Cara Menjalankan
+```bash
+npm install
+```
 
-Challenge ini di nilai 💯.
-Untuk melihat deadline silahkan cek spreadsheet standup.
+1. Buat database `DIYPlatform` di PostgreSQL.
+2. Sesuaikan kredensial di `db/config.js`.
+3. Setup & seed:
+```bash
+node db/setup.js
+node db/seed.js
+```
+4. Jalankan aplikasi:
+```bash
+node app.js
+```
+
+Buka http://localhost:3000
